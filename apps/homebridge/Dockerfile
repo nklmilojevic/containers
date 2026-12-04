@@ -14,7 +14,7 @@ ARG VERSION
 # renovate: datasource=npm depName=homebridge-config-ui-x
 ARG UI_VERSION=5.30.2
 # renovate: datasource=npm depName=homebridge-unifi-protect
-ARG PROTECT_VERSION=8.5.0
+ARG PROTECT_VERSION=8.5.1
 # renovate: datasource=github-releases depName=jellyfin/jellyfin-ffmpeg
 ARG JELLYFIN_FFMPEG_VERSION=v7.1.4-3
 
