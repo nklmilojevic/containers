@@ -12,13 +12,13 @@ mkdir -p "${ESPHOME_DATA_DIR}"
 # Prune PIO files
 pio system prune --force
 
-# The built-in dashboard was removed from ESPHome in 2026.7.0; route the
-# dashboard subcommand to ESPHome Device Builder, pass everything else
-# straight through to the esphome CLI
-if [[ "$1" == "dashboard" ]]; then
-    shift
-    exec /usr/local/bin/esphome-device-builder "$@"
+# Set ESPHOME_CLI=true to run the esphome CLI (compile, run, logs, ...)
+# instead of the Device Builder dashboard
+if [[ "${ESPHOME_CLI:-false}" == "true" ]]; then
+    exec /usr/local/bin/esphome "$@"
 fi
 
-# Launch ESPHome
-exec /usr/local/bin/esphome "$@"
+# The dashboard was removed from esphome core in 2026.7.0 in favor of Device Builder.
+# An empty --host binds IPv4 and IPv6 separately, like the old dashboard did;
+# Device Builder defaults to 0.0.0.0 and an explicit "::" is IPv6-only
+exec /usr/local/bin/esphome-device-builder --host "" "$@"
