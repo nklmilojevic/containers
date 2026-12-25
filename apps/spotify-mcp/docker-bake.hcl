@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=pypi depName=spotify-mcp-jamiew
-  default = "0.9.2"
+  default = "0.9.3"
 }
 
 variable "SOURCE" {
